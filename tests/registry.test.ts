@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Registry} from '../src/registry.ts';
+import type {Connector} from '../src/contracts.ts';
+const ctx={tenantId:'tenant-a',requestId:'r1',signal:new AbortController().signal};
+const mock:Connector={network:{id:'mock',family:'mock',capabilities:['health']},async health(){return {available:true}},async readTransaction(){throw new Error('unsupported')}};
+test('authorized health routing',()=>{const r=new Registry(()=>true);r.register(mock);assert.equal(r.resolve(ctx,'mock','health'),mock)});
+test('denied tenant',()=>{const r=new Registry(()=>false);r.register(mock);assert.throws(()=>r.resolve(ctx,'mock','health'),/FORBIDDEN/)});
+test('unsupported capability',()=>{const r=new Registry(()=>true);r.register(mock);assert.throws(()=>r.resolve(ctx,'mock','transaction.submitSigned'),/UNSUPPORTED_CAPABILITY/)});
+test('duplicate and unknown networks',()=>{const r=new Registry(()=>true);r.register(mock);assert.throws(()=>r.register(mock),/DUPLICATE/);assert.throws(()=>r.resolve(ctx,'other','health'),/UNKNOWN_NETWORK/)});
