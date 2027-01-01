@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPair,SignJWT} from 'jose';
+import {createTokenVerifier} from '../src/identity.ts';
+test('cryptographic verification rejects wrong signature and claims',async()=>{const key=await generateKeyPair('RS256');const other=await generateKeyPair('RS256');const issuer='https://identity.example.invalid';const auth=createTokenVerifier({issuer,audience:'nexus'},async()=>key.publicKey);const token=async(opts:{aud?:string;iss?:string;exp?:number;tenant?:string;wrongKey?:boolean}={})=>new SignJWT({tenant_id:opts.tenant??'tenant-a'}).setProtectedHeader({alg:'RS256'}).setIssuer(opts.iss??issuer).setAudience(opts.aud??'nexus').setSubject('user-a').setExpirationTime(opts.exp??Math.floor(Date.now()/1000)+300).sign(opts.wrongKey?other.privateKey:key.privateKey);assert.equal(await auth('Bearer '+await token()),'tenant-a');for(const opts of [{wrongKey:true},{aud:'other'},{iss:'https://other.invalid'},{exp:1},{tenant:'invalid tenant'}])assert.equal(await auth('Bearer '+await token(opts)),null);});
