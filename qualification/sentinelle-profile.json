@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "project": "NEXUS",
+  "repository": "nicolasschirmer-lab/nexus",
+  "branch": "feature/s0-foundation",
+  "scope": "sprint-0",
+  "status": "draft-pending-sentinelle-schema-validation",
+  "defaultDecision": "deny",
+  "automaticMerge": false,
+  "automaticDeployment": false,
+  "checks": [
+    {
+      "id": "NEX-Q01",
+      "criterion": "Core tests successful on candidate SHA",
+      "evidence": "Nexus core tests"
+    },
+    {
+      "id": "NEX-Q02",
+      "criterion": "Angular build successful on candidate SHA",
+      "evidence": "Nexus Angular build"
+    },
+    {
+      "id": "NEX-Q03",
+      "criterion": "Tenant isolation and environment restrictions tested"
+    },
+    {
+      "id": "NEX-Q04",
+      "criterion": "OIDC signature and claims tested"
+    },
+    {
+      "id": "NEX-Q05",
+      "criterion": "RPC SSRF protections and secret provider verified",
+      "status": "open"
+    },
+    {
+      "id": "NEX-Q06",
+      "criterion": "Five environments provisioned and isolated",
+      "status": "open"
+    },
+    {
+      "id": "NEX-Q07",
+      "criterion": "Dependency lockfiles and reproducible builds",
+      "status": "open"
+    },
+    {
+      "id": "NEX-Q08",
+      "criterion": "Independent Sentinelle assessment on exact candidate SHA",
+      "status": "open"
+    }
+  ]
+}
