@@ -1,7 +1,8 @@
 import type {Capability, Connector, Context} from './contracts.ts';
 export class Registry {
  private readonly entries = new Map<string,Connector>();
- constructor(private readonly allowed:(tenant:string,network:string,capability:Capability)=>boolean) {}
+ private readonly allowed:(tenant:string,network:string,capability:Capability)=>boolean;
+ constructor(allowed:(tenant:string,network:string,capability:Capability)=>boolean) { this.allowed=allowed; }
  register(connector:Connector):void {
   const id=connector.network.id;
   if(!/^[a-z0-9][a-z0-9-]{0,62}$/.test(id)||this.entries.has(id)) throw new Error('INVALID_OR_DUPLICATE_NETWORK');
