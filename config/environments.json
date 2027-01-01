@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "DEV",
+      "networkMode": "simulation",
+      "allowMainnet": false,
+      "allowSignedSubmission": false,
+      "requireExternalIdentity": false,
+      "provisioned": false
+    },
+    {
+      "id": "INT",
+      "networkMode": "simulation",
+      "allowMainnet": false,
+      "allowSignedSubmission": false,
+      "requireExternalIdentity": true,
+      "provisioned": false
+    },
+    {
+      "id": "REC",
+      "networkMode": "testnet",
+      "allowMainnet": false,
+      "allowSignedSubmission": false,
+      "requireExternalIdentity": true,
+      "provisioned": false
+    },
+    {
+      "id": "PREPROD",
+      "networkMode": "testnet",
+      "allowMainnet": false,
+      "allowSignedSubmission": false,
+      "requireExternalIdentity": true,
+      "provisioned": false
+    },
+    {
+      "id": "PROD",
+      "networkMode": "disabled",
+      "allowMainnet": false,
+      "allowSignedSubmission": false,
+      "requireExternalIdentity": true,
+      "provisioned": false
+    }
+  ]
+}
