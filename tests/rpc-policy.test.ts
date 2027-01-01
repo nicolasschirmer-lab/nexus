@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createRpcPolicy,requireSecret} from '../src/rpc-policy.ts';
+test('RPC policy allows only exact approved HTTPS endpoints',()=>{const p=createRpcPolicy(['https://rpc.example.invalid/v1']);assert.equal(p('https://rpc.example.invalid/v1'),'https://rpc.example.invalid/v1');for(const url of ['http://rpc.example.invalid/v1','https://rpc.example.invalid/v2','https://other.invalid/v1','https://user:pass@rpc.example.invalid/v1','https://rpc.example.invalid/v1?secret=x'])assert.throws(()=>p(url));});
+test('secret lookup fails closed and sanitizes provider errors',async()=>{assert.equal(await requireSecret({read:async()=> 'test-value'},'dev/rpc'),'test-value');await assert.rejects(requireSecret({read:async()=>undefined},'dev/rpc'),/^Error: SECRET_UNAVAILABLE$/);await assert.rejects(requireSecret({read:async()=>{throw Error('sensitive detail')}},'dev/rpc'),/^Error: SECRET_UNAVAILABLE$/);await assert.rejects(requireSecret({read:async()=> 'x'},'../prod'),/INVALID_SECRET_REFERENCE/);});
