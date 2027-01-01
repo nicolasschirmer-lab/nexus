@@ -8,5 +8,8 @@
   },
   "scripts": {
     "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "jose": "^6.1.0"
   }
 }
