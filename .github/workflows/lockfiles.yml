@@ -1,0 +1,26 @@
+name: Nexus lockfile generation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/s0-foundation']
+    paths: ['.github/workflows/lockfiles.yml']
+permissions:
+  contents: read
+jobs:
+  lockfiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+        working-directory: apps/console
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-lockfiles
+          path: |
+            package-lock.json
+            apps/console/package-lock.json
+          if-no-files-found: error
